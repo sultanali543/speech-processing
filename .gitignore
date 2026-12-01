@@ -1,0 +1,14 @@
+.venv/
+.venv-linux/
+__pycache__/
+.pytest_cache/
+data/
+models/
+tmp/
+*.pyc
+output/
+*.wav
+*.mp3
+.env
+.env.*
+!.env.example
