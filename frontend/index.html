@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ClearVoice · Audio workspace</title>
+  <link rel="stylesheet" href="/static/style.css?v=3"><script src="/static/app.js?v=3" defer></script>
+</head>
+<body>
+<header><a class="brand" href="/" aria-label="ClearVoice home"><span class="brand-icon">▥</span> ClearVoice</a><span class="tag">SPEECH PROCESSING PROJECT</span><span id="health" class="health">Checking backend…</span></header>
+<main>
+  <div class="intro"><p class="eyebrow">YOUR AUDIO WORKSPACE</p><h1>Less noise.<br><span>More clarity.</span></h1><p>Clean up a voice recording or turn speech into text.<br>Listen, compare, and keep the result.</p></div>
+  <div class="workspace">
+    <section class="card source"><div class="section-title"><h2>Audio cleaning</h2><span class="pill">WAV / MP3</span></div>
+      <label class="upload" id="dropzone" for="file"><span class="upload-icon">↥</span><strong>Choose a recording</strong><span>or drop your WAV or MP3 file here</span><small>Up to 30 MB · 3 minutes · mono or stereo</small><input id="file" type="file" accept=".wav,.mp3,audio/wav,audio/mpeg"></label>
+      <p id="file-info" class="file-info">No recording selected</p>
+      <label class="audio-label" for="original">Original audio</label><audio id="original" controls preload="metadata"></audio>
+      <p class="note">Your recording is processed by this local backend. Original audio stays unchanged.</p>
+    </section>
+    <section class="card controls"><h2>Make it clearer</h2><p class="muted">Reduce background noise, then compare the two recordings.</p>
+      <label for="strength">Noise reduction <output id="strength-value">85%</output></label><input id="strength" type="range" min="0" max="1" step="0.05" value="0.85"><div class="range-labels"><span>Gentle</span><span>Stronger</span></div>
+      <button id="clean" class="primary" disabled>Clean audio</button>
+      <div id="clean-result" hidden><div class="result-title"><strong>Cleaned audio</strong><span id="clean-time"></span></div><audio id="cleaned" controls></audio><a id="download-audio" class="download" download="cleaned.wav">Download WAV</a> <button id="use-cleaned" type="button">Use this cleaned audio for transcription</button></div>
+      <p class="note">Works best on steady noise such as a fan. Cup clinks and other sudden sounds may remain. Stronger filtering can affect speech.</p>
+    </section>
+  </div>
+  <section class="card transcript"><div class="section-title"><div><p class="eyebrow">SPEECH TO TEXT</p><h2>A transcript you can review</h2></div><span class="pill">Timestamped</span></div>
+    <p class="muted">Upload any recording here. Cleaning is optional and uses its own separate file.</p>
+    <label class="upload" id="transcript-dropzone" for="transcript-file"><strong>Choose a file for transcription</strong><span>or drop a WAV or MP3 file here · up to 30 MB / 3 minutes</span><input id="transcript-file" type="file" accept=".wav,.mp3,audio/wav,audio/mpeg"></label>
+    <p id="transcript-file-info" class="file-info">No transcription recording selected</p>
+    <audio id="transcript-audio" controls preload="metadata" aria-label="Audio selected for transcription"></audio>
+    <div class="transcribe-controls"><div><label for="language">Spoken language</label><select id="language"><option value="en">English</option><option value="ur">Urdu</option><option value="hi">Hindi</option><option value="auto">Detect automatically</option></select></div><button id="transcribe" class="primary" disabled>Create transcript</button></div>
+    <p id="transcript-empty" class="empty">Your transcript will appear here. Uncertain sections are marked for review.</p>
+    <div id="transcript-result" hidden><p id="transcript-message" class="message"></p><div id="segments"></div><div class="transcript-footer"><a id="download-text" class="download" download="transcript.txt">Download TXT</a><span id="transcribe-time"></span></div><p id="warning" class="note"></p></div>
+  </section>
+  <p id="status" role="status" aria-live="polite">Choose a WAV or MP3 recording to begin.</p>
+</main>
+<footer><span>ClearVoice · Semester project</span><span>CPU processing · No model training</span></footer>
+</body></html>
